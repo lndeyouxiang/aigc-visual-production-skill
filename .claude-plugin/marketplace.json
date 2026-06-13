@@ -1,0 +1,17 @@
+{
+  "name": "aigc-visual-production-skills",
+  "owner": {
+    "name": "AIGC Visual Production Skill Maintainers"
+  },
+  "description": "Provider-neutral AIGC visual production skills for Claude Code.",
+  "plugins": [
+    {
+      "name": "aigc-visual-production",
+      "source": "./plugins/aigc-visual-production",
+      "description": "Plan AIGC prompts, references, storyboards, camera, lighting, materials, and continuity without depending on any generation provider.",
+      "version": "0.1.0",
+      "category": "creative-production",
+      "tags": ["aigc", "video", "image", "prompting", "storyboard", "lighting"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "aigc-visual-production",
+  "description": "Provider-neutral AIGC visual production planning skill for prompts, storyboards, references, camera, lighting, materials, and continuity.",
+  "version": "0.1.0",
+  "author": {
+    "name": "AIGC Visual Production Skill Maintainers"
+  }
+}
