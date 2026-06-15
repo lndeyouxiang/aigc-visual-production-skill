@@ -1,6 +1,6 @@
 # AIGC Visual Production Skill
 
-Provider-neutral Claude Code skill for planning AI image and video production.
+Provider-neutral Claude skill for planning AI image and video production. It can be uploaded to Claude.ai as a custom skill or installed in Claude Code as a plugin/skill.
 
 It helps an agent turn a rough idea into a production-ready packet with:
 
@@ -15,6 +15,40 @@ It helps an agent turn a rough idea into a production-ready packet with:
 - prompt linting
 
 This package does not include any generation-provider integration, API key, upload command, or download workflow. It prepares prompts and production packets that can be used with any AIGC image/video tool.
+
+## Install In Claude.ai Web
+
+Download the release asset:
+
+```text
+visual-production-pipeline.zip
+```
+
+Then in Claude.ai:
+
+1. Open `Customize > Skills`.
+2. Click the `+` button, then `Create skill`.
+3. Choose `Upload a skill`.
+4. Upload `visual-production-pipeline.zip`.
+5. Enable the skill.
+
+The ZIP contains this structure:
+
+```text
+visual-production-pipeline/
+  SKILL.md
+  references/
+  assets/
+  scripts/
+```
+
+Use normal prompts such as:
+
+```text
+Use the visual production pipeline skill to turn this product idea into an image-to-video prompt packet with camera movement, lighting, material, and negative constraints.
+```
+
+Claude.ai can load the skill instructions and reference files. Script execution depends on the Claude feature surface available to the user and may not behave the same as Claude Code.
 
 ## Install In Claude Code
 
@@ -115,3 +149,8 @@ claude plugin validate ./plugins/aigc-visual-production
 ## Notes For Publishing
 
 - Bump `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` versions when releasing updates.
+- Rebuild the web upload ZIP after skill changes:
+
+```powershell
+Compress-Archive -Path .\plugins\aigc-visual-production\skills\visual-production-pipeline -DestinationPath .\dist\visual-production-pipeline.zip -Force
+```
